@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Exo+2:wght@400;600;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0a0e14;
+  background-image: 
+    radial-gradient(ellipse at 20% 20%, #1a1a2e 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, #0d1520 0%, transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  min-height: 100vh;
+  font-family: 'Crimson Text', serif;
+  color: #f0e6c0;
+  overflow-x: hidden;
+}
+
+:root {
+  --wow-bg: #0a0e14;
+  --wow-frame: #1c2333;
+  --wow-border: #c8a020;
+  --wow-border-dark: #7a5c10;
+  --wow-text: #f0e6c0;
+  --wow-text-dim: #a08050;
+  --wow-gold: #c8a020;
+  --wow-gold-bright: #ffd100;
+  
+  /* Item quality colors */
+  --quality-poor: #9d9d9d;
+  --quality-common: #ffffff;
+  --quality-uncommon: #1eff00;
+  --quality-rare: #0070ff;
+  --quality-epic: #a335ee;
+  --quality-legendary: #ff8000;
+  
+  /* Class colors */
+  --class-warrior: #c79c6e;
+  --class-paladin: #f58cba;
+  --class-hunter: #abd473;
+  --class-rogue: #fff569;
+  --class-priest: #ffffff;
+  --class-mage: #69ccf0;
+  --class-warlock: #9482c9;
+  --class-druid: #ff7d0a;
+}
+
+/* WoW-style frame border mixin */
+.wow-frame {
+  background: linear-gradient(160deg, #1c2333 0%, #141b28 100%);
+  border: 2px solid var(--wow-border-dark);
+  box-shadow: 
+    0 0 0 1px #0a0e14,
+    inset 0 0 0 1px #c8a02033,
+    0 8px 32px rgba(0,0,0,0.8);
+  position: relative;
+}
+
+.wow-frame::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(135deg, #c8a020 0%, #7a5c10 30%, #c8a020 50%, #7a5c10 70%, #c8a020 100%);
+  z-index: -1;
+  border-radius: inherit;
+}
+
+/* WoW button */
+.wow-btn {
+  background: linear-gradient(180deg, #2a3a5c 0%, #1a2540 50%, #0f1a30 100%);
+  border: 1px solid var(--wow-border);
+  border-bottom: 2px solid var(--wow-border-dark);
+  color: var(--wow-text);
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  padding: 7px 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-shadow: 1px 1px 2px #000;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.wow-btn:hover {
+  background: linear-gradient(180deg, #3a4a7c 0%, #2a3560 50%, #1f2a50 100%);
+  border-color: var(--wow-gold-bright);
+  color: var(--wow-gold-bright);
+}
+
+.wow-btn:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.5);
+}
+
+/* WoW-style progress bar */
+.xp-bar {
+  height: 12px;
+  background: #0a0e14;
+  border: 1px solid #3a4a20;
+  border-radius: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.xp-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a7a00, #6ab000, #8ae000);
+  box-shadow: 0 0 8px #6ab00088;
+  transition: width 0.6s ease;
+}
+
+.xp-bar-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-family: 'Cinzel', serif;
+  color: #e8e8e8;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000;
+  letter-spacing: 1px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0a0e14; border: 1px solid #c8a02033; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #c8a020, #7a5c10); }
+
+/* Animations */
+@keyframes golden-pulse {
+  0%, 100% { box-shadow: 0 0 10px #c8a020; }
+  50% { box-shadow: 0 0 25px #ffd100, 0 0 50px #c8a02066; }
+}
+
+@keyframes legendary-glow {
+  0%, 100% { text-shadow: 0 0 10px #ff8000; }
+  50% { text-shadow: 0 0 20px #ff8000, 0 0 40px #ffaa00; }
+}
+
+@keyframes loot-beam {
+  0% { opacity: 0; transform: scaleY(0); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: scaleY(1); }
+}
